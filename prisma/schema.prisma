@@ -1,0 +1,90 @@
+// This is your Prisma schema file
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id          String   @id @default(uuid())
+  oktaId      String   @unique
+  email       String   @unique
+  name        String
+  picture     String?
+  createdAt   DateTime @default(now())
+  lastLoginAt DateTime @default(now())
+  
+  notes Note[]
+  files File[]
+  tags  Tag[]
+  
+  @@index([oktaId])
+  @@index([email])
+  @@map("users")
+}
+
+model Note {
+  id        String   @id @default(uuid())
+  userId    String
+  title     String
+  content   String   @db.Text
+  tags      String[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  deleted   Boolean  @default(false)
+  
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@index([userId])
+  @@index([updatedAt])
+  @@index([deleted])
+  @@map("notes")
+}
+
+model File {
+  id         String   @id @default(uuid())
+  userId     String
+  name       String
+  type       String
+  size       Int
+  data       Bytes
+  uploadedAt DateTime @default(now())
+  deleted    Boolean  @default(false)
+  
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@index([userId])
+  @@index([uploadedAt])
+  @@index([deleted])
+  @@map("files")
+}
+
+model Tag {
+  id     String @id @default(uuid())
+  userId String
+  name   String
+  color  String
+  
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@unique([userId, name])
+  @@index([userId])
+  @@map("tags")
+}
+
+model SyncLog {
+  id        String   @id @default(uuid())
+  userId    String
+  entityId  String
+  entityType String // 'note', 'file', 'tag'
+  operation String   // 'create', 'update', 'delete'
+  timestamp DateTime @default(now())
+  
+  @@index([userId])
+  @@index([timestamp])
+  @@map("sync_logs")
+}

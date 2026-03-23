@@ -1,0 +1,19 @@
+{
+  "version": 2,
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/$1"
+    }
+  ],
+  "env": {
+    "VITE_OKTA_DOMAIN": "@okta-domain",
+    "VITE_OKTA_CLIENT_ID": "@okta-client-id",
+    "VITE_OKTA_REDIRECT_URI": "@okta-redirect-uri",
+    "VITE_PUSHER_KEY": "@pusher-key",
+    "VITE_PUSHER_CLUSTER": "@pusher-cluster"
+  }
+}

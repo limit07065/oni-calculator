@@ -1,0 +1,8 @@
+Plant Name,Domesticated Growth Time (cycles),Wild Growth Time (cycles),Harvest per Cycle (Domestic),Harvest per Cycle (Wild),Calories per Harvest (kcal),Calories per Cycle Domestic (kcal),Calories per Cycle Wild (kcal),Wild Growth Multiplier
+Mealwood,3,12,1,1,600,200,50,4
+Bristle Blossom,6,24,1,1,1600,266.67,66.67,4
+Dusk Cap,7.5,30,1,1,2400,320,80,4
+Sleet Wheat,18,72,18,18,7200,400,100,4
+Nosh Sprout,21,84,12,12,7200,342.86,85.71,4
+Pincha Pepper,8,32,4,4,0,0,0,4
+Waterweed,12,48,12,12,4800,400,100,4
